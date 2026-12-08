@@ -12,7 +12,7 @@ jobs:
           distribution: temurin
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
-      - run: gradle build
+      - run: gradle -p PlushDuck-Fabric-26.3 build
       - uses: actions/upload-artifact@v4
         with:
           name: PlushDuck-JAR
