@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "plushduck",
+  "version": "${version}",
+  "name": "PlushDuck",
+  "description": "A tiny lavender plush duck companion that perches on your helmet.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["de.plushduck.PlushDuck"],
+    "client": ["de.plushduck.client.PlushDuckClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
