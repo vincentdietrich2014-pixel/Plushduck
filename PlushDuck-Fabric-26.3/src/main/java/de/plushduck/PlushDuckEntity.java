@@ -1,12 +1,14 @@
+
 package de.plushduck;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public class PlushDuckEntity extends Entity {
+
     public PlushDuckEntity(EntityType<? extends PlushDuckEntity> type, Level level) {
         super(type, level);
         this.noPhysics = true;
@@ -16,23 +18,19 @@ public class PlushDuckEntity extends Entity {
     public void tick() {
         super.tick();
         this.noPhysics = true;
-        if (this.getVehicle() == null && !this.level().isClientSide()) {
-            this.discard();
-        }
     }
 
     @Override
-    public Vec3 getPassengerRidingPosition(Entity passenger) {
-        // Position just above the player's head. The helmet remains equipped and visible below it.
-        return passenger.position().add(0.0, passenger.getBbHeight() + 0.22, 0.0);
+    protected void defineSynchedData(
+            net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
     }
 
     @Override
-    protected void defineSynchedData() {}
+    protected void readAdditionalSaveData(ValueInput input) {
+    }
 
     @Override
-    protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {}
-
-    @Override
-    protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {}
+    protected void addAdditionalSaveData(ValueOutput output) {
+    }
 }
+
